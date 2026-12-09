@@ -199,3 +199,108 @@ return best
 
 **下周（考试周）计划：**
 - 每天 15 分钟，空白重写一道做过的题
+
+## 3. 栈、队列、集合
+
+### 栈（后进先出，像一摞盘子）
+- 建一个空栈：stack = []
+- 放进去：stack.append(x)
+- 拿出最后一个：stack.pop()
+- 看最后一个（不拿出）：stack[-1]
+- 典型题 20 有效的括号：遇到左括号就放进栈；遇到右括号，就和栈顶比，配对就 pop，不配对就 False；最后栈空了才是 True
+
+### 队列（先进先出，像排队）
+- from collections import deque
+- 建队列：q = deque()
+- 从后面进：q.append(x)
+- 从前面出：q.popleft()
+- 典型题 933：新请求从后面进，太旧的从前面踢掉，最后返回队列长度
+
+### 集合（不重复、查找快）
+- 建空集合：seen = set()（不能用 {}，那是空字典）
+- 加入：seen.add(x)
+- 删除：seen.remove(x)
+- 判断在不在：x in seen
+- 典型题 217：见过就 return True，没见过就 add，全看完 return False
+
+## 4. 补充
+
+### 识别信号
+- 连续 + 最长/最短 + 条件 → 滑动窗口
+- 排好序 + 找一个数 / 找位置 → 二分查找
+
+### 滑动窗口：记录写在哪（原则：窗口合格时记录）
+- 求最短：合格了主动缩，边缩边记（while 里）
+- 求最长：不合格被迫缩，缩完再记（while 外）
+
+### 二分查找模板
+left = 0
+right = len(nums) - 1
+while left <= right:
+    mid = (left + right) // 2
+    if nums[mid] == target:
+        return mid
+    elif nums[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+return -1        # 35 题改成 return left
+
+- 口诀：比大小用 nums[mid]，移指针用 mid
+- 没找到时 left 停在：第一个比 target 大的位置（插入位置）
+- 前提：数组必须排好序
+
+## 5. Pandas
+| 想做的事 | 写法 |
+|---|---|
+| 导入 | import pandas as pd |
+| 建表 | df = pd.DataFrame(字典) |
+| 取一列 / 取多列 | df["A"] / df[["A","B"]] |
+| 新增一列 | df["C"] = df["A"] * df["B"] |
+| 筛选（一个条件） | df[df["A"] > 50] |
+| 筛选（并且 / 或者） | df[(条件1) & (条件2)] / 用 \| |
+| 排序取前 3 | df.sort_values("A", ascending=False).head(3) |
+| 每个类别求和 | df.groupby("类别")["A"].sum() |
+| 找最多的那一类 | 先 groupby 求和，再 sort_values(ascending=False).head(1) |
+
+- 口诀："挑出"用筛选，"每个"用 groupby
+- 坑：只写条件得到的是一列 True/False，要外面套 df[ ]；head(1) 不等于最大值
+- Jupyter 一个格子只显示最后一行，一个格子放一个任务
+
+## 6. 补充常见错误
+- left=o（字母 o），应该是数字 0
+- nums(mid) 用了小括号，取元素要用中括号 nums[mid]
+
+- 位置从 0 开始：最后一个位置 = len - 1；range 直接用 len（不 -1）
+- 括号：() 调用函数，[] 取元素 / 建列表，{} 建字典
+- return 一执行，函数立刻结束
+- return 放哪：中途能下结论 → 循环里；必须全看完 → 循环外
+- "全部都满足"的题：循环里抓反例 return False，循环外 return True
+- 三选一用 if / elif / else；互不相关才连写 if
+- while：条件成立就一直做，循环里要让条件有机会变成不成立
+- 起始值：求和从 0，拼字符串从 ""，求最小从 float('inf')，求最大从 0
+- min(a, b) / max(a, b)：两个数里取小的 / 大的
+- 缩进决定代码属于谁
+
+### 字符串
+- ch.isalnum()：是字母或数字吗
+- ch.lower()：变小写
+- s[a:b]：切片，取第 a 到 b-1 个
+
+### 字典（数东西用）
+- 建空字典：count = {}
+- 加一个：count[x] = count.get(x, 0) + 1
+- 删除：del count[x]
+- 有几种：len(count)
+- 典型题 242 有效的字母异位词：两个字符串分别数每个字母有几个，再比较两个字典是否相等
+
+
+| 方法 | 题目 |
+|---|---|
+| 相向双指针 | 344 反转、125 回文、167 两数之和 II |
+| 同向双指针 | 283 移动零 |
+| 固定窗口 | 643 |
+| 可变窗口 | 209 最短、3 最长 |
+| 栈 / 队列 | 20、933 |
+| 集合 / 字典 | 217、242 |
+| 二分查找 | 704、35 |
