@@ -12,15 +12,19 @@
 #   4. left += 1 放在判断前面，要先处理当前字符，再移 left
 #   5. get[...] / max{...}：函数要用圆括号 ( )
 #   6. best 没缩进到 for 里面
-count={}
-left=0
-best=0
-for right in range(len(s)):
-    count[s[right]]=count.get(s[right],0)+1
-    while len(count)>2:
-        count[s[left]]-=1
-        if count[s[left]]==0:
-            del count[s[left]]
-        left+=1
-    best=max(best,right-left+1)
-return best
+def longest_two_kinds(s):
+    count = {}
+    left = 0
+    best = 0
+    for right in range(len(s)):
+        count[s[right]] = count.get(s[right], 0) + 1
+        while len(count) > 2:
+            count[s[left]] -= 1
+            if count[s[left]] == 0:
+                del count[s[left]]
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+
+print(longest_two_kinds("eceba"))    # 应该输出 3
+print(longest_two_kinds("ccaabbb"))  # 应该输出 5
