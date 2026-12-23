@@ -1,7 +1,7 @@
 # 学习档案 study_plan.md
 
 > 用法：换任何一个 AI 助手时，把这个文件整个发给它，它就能接着带我学。
-> 更新日期：2026-12-21（主项目改为数学建模 Agent）
+> 更新日期：2026-12-23（第 7 周完成，进入第 8 周）
 
 ---
 
@@ -74,8 +74,16 @@
 建表、加列、筛选（`&` 组合条件）、排序 `sort_values`、`head`、`groupby().sum()`、
 缺失值 `isnull().sum()` / `dropna()` / `fillna()`、合并 `merge(on=, how=)`
 
+### 大模型 API（代码在 `llm/`）
+- `01_first_call.py`：第一次调用 DeepSeek（读 Key → 造客户端 → 发消息 → 取回答）
+- `02_system_role.py`：对比加 / 不加 `system`，学会给 AI 设定身份
+- `03_paper_checker.py`：**论文检查助手**（建模副驾驶的第一个功能）
+- 系统提示词 5 部分：身份 → 任务 → 规则 → 输出格式 → 限制（加「不要编造」）
+- 角色：`system` 放规则，`user` 放内容，`assistant` 是 AI 说过的话（多轮对话用）
+- 口诀：外面复数、里面单数：`messages=[...]` → `choices[0]` → `.message.content`
+
 ### 工具
-VS Code、Git / GitHub 提交与推送、虚拟环境 `.venv`、`.env` + `.gitignore`
+VS Code、Git / GitHub 提交与推送、分支和 Pull Request、虚拟环境 `.venv`、`.env` + `.gitignore`
 
 ---
 
@@ -85,8 +93,8 @@ VS Code、Git / GitHub 提交与推送、虚拟环境 `.venv`、`.env` + `.gitig
 |---|---|---|
 | 1–5 | 双指针、滑动窗口、Pandas 基础 | — |
 | 6 | 哈希表、Pandas 缺失值 | — |
-| **7（当前）** | 128 题、Pandas merge、**第一次调用大模型 API** | 可选：用 `akshare` 下载股票数据练 Pandas |
-| 8 | **Titanic 项目**，分析 `jobs.md` | 不加，专心做完 |
+| 7 ✅ | 128 题、Pandas merge、第一次调用大模型 API；**额外完成** `system` 角色、论文检查助手 | 可选：用 `akshare` 下载股票数据练 Pandas |
+| **8（当前）** | **Titanic 项目**，分析 `jobs.md` | 不加，专心做完 |
 | 9–10 | 链表、大模型 API 进阶（多轮对话）；**常用建模方法**：回归、优化（`scipy`）、微分方程 | 收益率、波动率、均线；matplotlib 画股价 |
 | 11–12 | 树、BFS/DFS、**手写 Agent（不用框架）**：第一个功能「读题 + 推荐模型」 | 股票分析小项目（收益、风险、相关性） |
 | 13–14 | SQL；**工具调用**：让 Agent 写代码、运行、读报错自动修改 | 用股票 / 交易表练 SQL |
@@ -103,10 +111,11 @@ VS Code、Git / GitHub 提交与推送、虚拟环境 `.venv`、`.env` + `.gitig
 
 ## 6. 现在到哪了（下一步）
 
-- **正在做：** 第一次调用大模型 API
-  - 已完成：DeepSeek 开放平台创建 API Key、安装 `openai` + `python-dotenv`、建好 `.env` 和 `.gitignore`
-  - 下一步：在 `llm/01_first_call.py` 里敲代码并运行（模型 `deepseek-chat`，`base_url="https://api.deepseek.com"`）
+- **第 7 周已完成**（2026-12-23）：API 跑通，`system` 角色、论文检查助手也做完了，AI 线比计划快
+- **下一步：第 8 周 Titanic 项目**（约 1 周，分几次做）
 - **待办：**
-  - 根目录还有一个重复的 `01_first_call.py`，确认后删掉，只留 `llm/` 里那个
-  - cheatsheet 可补充：Python 基础规则、字符串 / 字典部分、题目总表
-- **之后：** 用 akshare 下载股票数据练 Pandas（可选）→ 第 8 周 Titanic 项目
+  - 根目录还有一个空的 `01_first_call.py`，删掉，只留 `llm/` 里那个
+  - 提交 `llm/02_system_role.py`、`llm/03_paper_checker.py`
+  - cheatsheet 补充：`messages` / `message` 复数单数口诀、Python 基础规则、字符串 / 字典部分、题目总表
+  - 可选小实验：把同一段论文放进 DeepSeek 应用里，和 `03_paper_checker.py` 的结果对比（评估）
+- **之后：** 第 9–10 周：链表、多轮对话、常用建模方法（回归 / 优化 / 微分方程）、金融基础
