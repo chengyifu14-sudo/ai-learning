@@ -1,7 +1,7 @@
 # 学习档案 study_plan.md
 
 > 用法：换任何一个 AI 助手时，把这个文件整个发给它，它就能接着带我学。
-> 更新日期：2026-12-23（第 7 周完成，进入第 8 周）
+> 更新日期：2026-12-31（第 9 周：链表基础完成，开始 206 题）
 
 ---
 
@@ -50,6 +50,12 @@
 - 忘记更新 `best`，或 `max(0, ...)` 写成跟 0 比（应跟 `best` 比）
 - 缩进错：`best` 放错层、`left += 1` 顺序错
 - 少写 `range()` 或写成 `range(len - 1)`
+- Notebook 里重复写 `df_clean = df.copy()`，把清理好的表变回原表（只在最开头写一次）
+- `mean()`（平均数）和 `median()`（中位数）混用；列名大小写写错（`age` vs `Age`）
+- 一格里想看多个结果却没写 `print`；改完忘记保存 / 重新运行
+- 链表当成列表用：`head[0]` 不行，`head` 本身就是第一个节点
+- 参数名前后不一致（写了 `value`，下面却用 `val`）
+- `.py` 文件按了 `Shift + Enter`，只运行了一段；应该点 ▶️ 运行整个文件
 
 ---
 
@@ -63,16 +69,28 @@
 | 二分查找 | 35、704 |
 | 哈希表（set / dict） | 1、49、128、217、242、349 |
 | 栈 / 队列 | 20、682、933 |
+| 链表 | 基础：遍历、数节点（`linked_list_basics.py`） |
 | 其他 | 121（买卖股票） |
 
 **核心规则：**
 - 滑动窗口：「最短」进 → 记 → 缩（在 while 里记）；「最长」进 → 缩 → 记（在 while 外记）
 - 二分：`while left <= right`，比 `nums[mid]`，移指针用 `mid`；35 题没找到时 `return left`
 - 哈希表：反复问「在不在 / 出现几次 / 对应什么」→ 用 set 或 dict（用空间换时间）
+- 链表：`cur = head` → `while cur:` → 做事 → `cur = cur.next`；用 `cur` 去走，`head` 留着记住开头
 
 ### Pandas
 建表、加列、筛选（`&` 组合条件）、排序 `sort_values`、`head`、`groupby().sum()`、
-缺失值 `isnull().sum()` / `dropna()` / `fillna()`、合并 `merge(on=, how=)`
+缺失值 `isnull().sum()` / `dropna()` / `fillna()`、合并 `merge(on=, how=)`、
+读数据 `read_csv`、看数据 `shape` / `info` / `describe` / `value_counts`、`copy`、`drop(columns=)`、
+`mean` / `median` / `mode()[0]`、多条件分组 `groupby([..., ...])`、`size`、`unstack`
+
+### Matplotlib
+柱状图 `plt.bar`、分组柱状图 `表.plot(kind="bar")`、标题和坐标轴、`ylim`、`savefig`（写在 `show` 前面）
+
+### 完整项目
+- `projects/titanic/`：**Titanic 生存分析**（读数据 → 清理 → 分组分析 → 画图 → README）
+  - 结论：女性 74.2% vs 男性 18.9%；一 / 二 / 三等舱 63.0% / 47.3% / 24.2%；18 岁以下 54.0% vs 成年 38.1%
+  - 学到：填充值是猜的，分析年龄用真实数据；相关不等于因果
 
 ### 大模型 API（代码在 `llm/`）
 - `01_first_call.py`：第一次调用 DeepSeek（读 Key → 造客户端 → 发消息 → 取回答）
@@ -94,8 +112,8 @@ VS Code、Git / GitHub 提交与推送、分支和 Pull Request、虚拟环境 `
 | 1–5 | 双指针、滑动窗口、Pandas 基础 | — |
 | 6 | 哈希表、Pandas 缺失值 | — |
 | 7 ✅ | 128 题、Pandas merge、第一次调用大模型 API；**额外完成** `system` 角色、论文检查助手 | 可选：用 `akshare` 下载股票数据练 Pandas |
-| **8（当前）** | **Titanic 项目**，分析 `jobs.md` | 不加，专心做完 |
-| 9–10 | 链表、大模型 API 进阶（多轮对话）；**常用建模方法**：回归、优化（`scipy`）、微分方程 | 收益率、波动率、均线；matplotlib 画股价 |
+| 8 ✅ | **Titanic 项目**（`jobs.md` 分析移到待办） | — |
+| **9–10（当前）** | 链表、大模型 API 进阶（多轮对话）；**常用建模方法**：回归、优化（`scipy`）、微分方程 | 收益率、波动率、均线；matplotlib 画股价 |
 | 11–12 | 树、BFS/DFS、**手写 Agent（不用框架）**：第一个功能「读题 + 推荐模型」 | 股票分析小项目（收益、风险、相关性） |
 | 13–14 | SQL；**工具调用**：让 Agent 写代码、运行、读报错自动修改 | 用股票 / 交易表练 SQL |
 | 15 | 春节休息 | 可读量化入门书（如《打开量化投资的黑箱》） |
@@ -111,11 +129,14 @@ VS Code、Git / GitHub 提交与推送、分支和 Pull Request、虚拟环境 `
 
 ## 6. 现在到哪了（下一步）
 
-- **第 7 周已完成**（2026-12-23）：API 跑通，`system` 角色、论文检查助手也做完了，AI 线比计划快
-- **下一步：第 8 周 Titanic 项目**（约 1 周，分几次做）
+- **第 8 周 Titanic 项目已完成并推送**（2026-12-28）：第一个能写进简历的数据分析项目
+- **第 9 周第 1 次已完成**：链表基础（遍历、数节点）
+- **下一步**：206 反转链表 → 21 合并两个有序链表 → 多轮对话 → 金融基础（收益率、均线）→ 常用建模方法（先学回归）
 - **待办：**
+  - 把根目录的 `linked_list_basics.py` 移到 `leetcode/`
+  - `titanic.ipynb` 里还有两处多余的 `df_clean=df.copy()`，删掉后 Restart + Run All
+  - 把 `docs/study-plan` 分支合并到 `main`，以后直接在 `main` 上学习
   - 根目录还有一个空的 `01_first_call.py`，删掉，只留 `llm/` 里那个
-  - 提交 `llm/02_system_role.py`、`llm/03_paper_checker.py`
-  - cheatsheet 补充：`messages` / `message` 复数单数口诀、Python 基础规则、字符串 / 字典部分、题目总表
-  - 可选小实验：把同一段论文放进 DeepSeek 应用里，和 `03_paper_checker.py` 的结果对比（评估）
-- **之后：** 第 9–10 周：链表、多轮对话、常用建模方法（回归 / 优化 / 微分方程）、金融基础
+  - 分析 `jobs.md`：看岗位要求什么技能
+  - cheatsheet 补充：`messages` / `message` 口诀、Python 基础规则、字符串 / 字典部分、题目总表、Pandas 函数表
+  - 可选小实验：同一段论文放进 DeepSeek 应用，和 `03_paper_checker.py` 的结果对比（评估）
